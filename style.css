@@ -484,6 +484,20 @@ body {
   text-align: center;
 }
 
+.spotify-wrapper {
+  border: 1px solid var(--border-dark);
+  background: #1b1619;
+  line-height: 0;
+  overflow: hidden;
+}
+
+.player-note {
+  margin-top: 8px;
+  font-size: 10px;
+  color: var(--text-muted);
+  text-align: center;
+}
+
 /* Cursor retrô estilo pixel art (seta padrão + mãozinha nos links/botões) */
 html, body {
   cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='22' viewBox='0 0 18 22'%3E%3Cpath d='M1 1v16l4.2-4.2 3.1 6.7 2.5-1.1-3.1-6.7h5.8L1 1z' fill='%237d2e46' stroke='%23fcf9fb' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E") 1 1, auto;

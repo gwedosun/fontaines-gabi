@@ -4,7 +4,7 @@
 // Cole aqui a URL de incorporação da sua live quando quiser transmitir:
 // Exemplo YouTube: "https://www.youtube.com/embed/ID_DA_LIVE?autoplay=1&mute=1"
 // Exemplo Twitch:  "https://player.twitch.tv/?channel=SEU_CANAL&parent=SEU_USUARIO.github.io"
-const LIVE_STREAM_URL = "https://www.youtube.com/embed/jfKfPfyJRdk?autoplay=1&mute=1&controls=0&modestbranding=1";
+const LIVE_STREAM_URL = "https://www.youtube.com/embed/rFZHOHl-L8A?autoplay=1&mute=1&controls=0&modestbranding=1";
 
 const webcamIframe = document.getElementById("webcam-iframe");
 const offlineScreen = document.getElementById("offline-screen");

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>fontaines-gabi // cam & diary</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="noise-overlay"></div>
+
+  <!-- Barra superior estilo sistema antigo -->
+  <header class="top-bar">
+    <div class="top-bar-left">
+      <span class="dot red"></span>
+      <span class="dot pink"></span>
+      <span class="dot white"></span>
+      <span class="window-path">C:\tumblr\2014\fontaines-gabi.exe</span>
+    </div>
+    <div class="top-bar-right">
+      <span id="live-clock">00:00:00</span>
+      <span>// BRT</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Cabeçalho do Blog -->
+    <section class="hero-header">
+      <p class="subtitle">❝ because i'm crazy, baby; i need you to come here and save me ❞</p>
+      <h1 class="site-title">fontaines-gabi</h1>
+      <p class="tagline">webcam diary &bull; late night static &bull; sad girl archives</p>
+    </section>
+
+    <div class="grid-layout">
+      <!-- COLUNA ESQUERDA: WEBCAM + DIÁRIO -->
+      <div class="main-column">
+        <!-- Janela da Webcam -->
+        <article class="window-box">
+          <div class="window-header">
+            <span class="window-title">cam_01.stream — room broadcast</span>
+            <div class="status-badge" id="cam-status-badge">
+              <span class="pulse-dot"></span>
+              <span id="cam-status-text">ON AIR</span>
+            </div>
+          </div>
+
+          <div class="webcam-frame">
+            <!-- Substitua o SRC abaixo pelo link EMBED da sua live no YouTube ou Twitch -->
+            <!-- Exemplo YouTube: https://www.youtube.com/embed/SEU_VIDEO_ID?autoplay=1&mute=1 -->
+            <!-- Exemplo Twitch: https://player.twitch.tv/?channel=SEU_CANAL&parent=SEU_USUARIO.github.io -->
+            <iframe
+              id="webcam-iframe"
+              src="about:blank"
+              title="fontaines-gabi live cam"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+
+            <!-- Tela de espera quando a câmera está desligada ou sem link configurado -->
+            <div class="offline-screen" id="offline-screen">
+              <div class="static-box">
+                <p class="offline-title">[ NO SIGNAL // CAM OFFLINE ]</p>
+                <p class="offline-sub">"winin' and dinin', drinkin' and drivin' excessive buyin', overdose and dyin'"</p>
+                <p class="offline-hint">Configure o link da sua live no <code>script.js</code> ou clique abaixo para testar o modo preview.</p>
+                <button id="toggle-demo-btn" class="retro-btn">alternar sinal de teste</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="window-footer">
+            <span>res: 640x480 &bull; 24fps &bull; night mode</span>
+            <span>currently: listening to vinyl &amp; writing</span>
+          </div>
+        </article>
+
+        <!-- Post / Nota do Diário -->
+        <article class="window-box diary-box">
+          <div class="window-header">
+            <span class="window-title">diary_entry_014.txt</span>
+            <span class="timestamp">02:14 AM</span>
+          </div>
+          <div class="diary-content">
+            <h2>neon lights &amp; hurricane hearts</h2>
+            <p>
+              deixei a câmera ligada enquanto organizo algumas anotações e ouço <em>ultraviolence</em> em loop. 
+              às vezes a internet parece grande demais, então quis construir esse canto pequeno — só estática, 
+              música baixa e pensamentos que não cabem em feeds rápidos.
+            </p>
+            <div class="tags">
+              <span>#soft grunge</span>
+              <span>#morute</span>
+              <span>#lana del rey</span>
+              <span>#badlands</span>
+              <span>#midnight cam</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- COLUNA DIREITA: PERFIL + PLAYER + MURAL -->
+      <aside class="side-column">
+        <!-- Card de Perfil -->
+        <div class="window-box profile-box">
+          <div class="window-header">
+            <span class="window-title">about_me.nfo</span>
+            <span>♡</span>
+          </div>
+          <div class="profile-body">
+            <div class="avatar-placeholder">
+              <span>gabi</span>
+            </div>
+            <p class="bio">
+              <strong>fontaines-gabi</strong>, 23.<br>
+              been there, done that. now i'm back to where i truly belong.
+            </p>
+            <ul class="mood-list">
+              <li><strong>mood:</strong> bittersweet &amp; sleepy</li>
+              <li><strong>drinking:</strong> iced vanilla latte</li>
+              <li><strong>on repeat:</strong> lucky ones</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Player de Música Estilo Tumblr / Winamp Pastel -->
+        <div class="window-box player-box">
+          <div class="window-header">
+            <span class="window-title">winamp_sadgirl.mp3</span>
+            <span>♫</span>
+          </div>
+          <div class="player-body">
+            <div class="track-info">
+              <span class="now-playing-label">NOW PLAYING:</span>
+              <div class="marquee">
+                <span id="track-title">01. Lana Del Rey - Brooklyn Baby (Lo-Fi Edit)</span>
+              </div>
+            </div>
+
+            <div class="progress-container" id="progress-container">
+              <div class="progress-bar" id="progress-bar"></div>
+            </div>
+
+            <div class="player-controls">
+              <button id="prev-btn" class="retro-btn" title="Anterior">&lt;&lt;</button>
+              <button id="play-btn" class="retro-btn primary" title="Play/Pause">PLAY</button>
+              <button id="next-btn" class="retro-btn" title="Próxima">&gt;&gt;</button>
+            </div>
+
+            <ul class="playlist" id="playlist">
+              <li class="active" data-index="0">01. Lana Del Rey — Brooklyn Baby</li>
+              <li data-index="1">02. Halsey — Gasoline</li>
+              <li data-index="2">03. Marina — Teen Idle</li>
+              <li data-index="3">04. Sky Ferreira — Everything Is Embarrassing</li>
+            </ul>
+
+            <!-- Áudio HTML5 (você pode colocar arquivos .mp3 na pasta /audio e atualizar o script.js) -->
+            <audio id="audio-player" preload="metadata"></audio>
+          </div>
+        </div>
+
+        <!-- Mural de Recados (Guestbook) -->
+        <div class="window-box guestbook-box">
+          <div class="window-header">
+            <span class="window-title">guestbook // leave a note</span>
+            <span>✎</span>
+          </div>
+          <div class="guestbook-body">
+            <form id="guestbook-form" class="guestbook-form">
+              <input type="text" id="guest-name" placeholder="ur name @..." maxlength="24" required />
+              <textarea id="guest-msg" rows="2" placeholder="leave a message..." maxlength="180" required></textarea>
+              <button type="submit" class="retro-btn primary full-width">tell me something ♡</button>
+            </form>
+
+            <div class="messages-list" id="messages-list">
+              <!-- Recados iniciais + novos recados aparecem aqui -->
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <footer class="site-footer">
+      <p>fontaines-gabi &copy; 2014–2026 &bull; hosted on github pages &bull; <em>"we were born to die"</em></p>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

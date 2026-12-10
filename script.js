@@ -5,7 +5,6 @@
 // Exemplo YouTube: "https://www.youtube.com/embed/ID_DA_LIVE?autoplay=1&mute=1"
 // Exemplo Twitch:  "https://player.twitch.tv/?channel=SEU_CANAL&parent=SEU_USUARIO.github.io"
 const LIVE_STREAM_URL = "https://www.youtube.com/embed/BOjrSH748S4?autoplay=1&mute=1&controls=0&modestbranding=1";
-
 // https://youtube.com/live/BOjrSH748S4?feature=share
 
 const webcamIframe = document.getElementById("webcam-iframe");
